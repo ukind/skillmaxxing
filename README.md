@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f172a.svg?style=for-the-badge)](LICENSE)
 ![Modes](https://img.shields.io/badge/modes-6-111827.svg?style=for-the-badge)
-![Core Principles](https://img.shields.io/badge/core_principles-8-1f2937.svg?style=for-the-badge)
+![Eval Cases](https://img.shields.io/badge/eval_cases-20-1f2937.svg?style=for-the-badge)
 ![Harnesses](https://img.shields.io/badge/harnesses-8-334155.svg?style=for-the-badge)
 ![Install](https://img.shields.io/badge/install-one_command-475569.svg?style=for-the-badge)
 
@@ -50,13 +50,12 @@ This repo turns that mess into one coherent operating system:
 
 | Layer | What it does | What it fixes |
 | --- | --- | --- |
-| Universal core | Defines rules that never conflict | Stops contradiction |
-| Decision system | Sets strict priority order | Resolves speed vs correctness, polish vs simplicity |
-| Mode packs | Define six distinct execution contracts with first moves, required artifacts, switch signals, and hard no's | Stops personality blending |
-| Routing logic | Chooses the right mode for the current bottleneck | Stops random drift |
-| Operational loops | Standardizes alignment, durable context, TDD, diagnosis, vertical slicing, and architecture deepening | Gives modes concrete engineering habits |
-| Conflict matrix | Makes tradeoffs explicit | Stops hidden contradictions |
-| Example task | Shows the same task across all modes | Makes the system legible fast |
+| Compact router | Defines the shared hierarchy and chooses one phase owner | Stops contradiction and mode blending |
+| Progressive mode packs | Loads only the selected execution contract | Protects context from irrelevant guidance |
+| Operational references | Adds verification, security, context, tool, and long-horizon contracts when needed | Turns philosophy into execution behavior |
+| Eval suite | Encodes positive, negative, transition, and risk-sensitive routing cases | Makes prompt changes measurable |
+| Deterministic validation | Checks skill structure, references, metadata, fixtures, and installs | Prevents packaging drift |
+| Install lifecycle | Detects stale installs and performs backup-backed updates | Makes improvements safely distributable |
 
 The six modes are:
 
@@ -121,7 +120,7 @@ This repo is working if you start seeing these changes in behavior:
 - Example: `Now the bottleneck is trust, so switch to rauch_mode.`
 - Example: `This touches billing, so theo_mode takes over the boundary.`
 
-## 60-Second Test
+## Test The Routing
 
 Open this repo in any supported harness and ask:
 
@@ -154,6 +153,17 @@ Across every harness, the working signal is the same:
 - it tells you when it would switch modes
 - it does not blend all six modes into one vague answer
 
+The repository also ships a machine-readable routing suite with positive, negative, transition, security, and long-horizon cases:
+
+```bash
+python3 scripts/validate.py
+python3 scripts/evaluate.py --references
+sh tests/evaluate.sh
+sh tests/install.sh
+```
+
+Model-backed runs should use [`evals/routing.json`](evals/routing.json) and the grading contract in [`evals/rubric.md`](evals/rubric.md). Run each trial from a fresh session, keep transcripts, and compare pass rate, consistency, time, and token use before accepting a skill change.
+
 ## Quick Start
 
 ### Use This Repo Directly
@@ -161,7 +171,7 @@ Across every harness, the working signal is the same:
 Clone it and open the repo in your tool of choice:
 
 ```bash
-git clone https://github.com/your-handle/skillmaxxing.git
+git clone https://github.com/johnvouros/skillmaxxing.git
 cd skillmaxxing
 ```
 
@@ -198,6 +208,15 @@ That installs the shared stack:
 - `agent-skills-system/` as the canonical source in the target project
 
 If a target project already has `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, the installer appends a managed section only if it is missing. If `.aider.conf.yml` already exists, the installer leaves it alone and prints the exact `read:` entries to merge.
+
+Check or update an existing managed install without overwriting unrelated project instructions:
+
+```bash
+./scripts/install.sh --check all /path/to/project
+./scripts/install.sh --update all /path/to/project
+```
+
+`--check` exits non-zero when a managed directory or template is missing or stale. `--update` moves replaced managed content into `.skillmaxxing-backups/`; global Codex backups remain under `~/.codex/skill-backups/`.
 
 ### Native Per-Tool Install
 
@@ -351,11 +370,23 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 |-- SKILL.md
 |-- agent-skills-system/
 |   |-- SKILL.md
-|   `-- agents/openai.yaml
+|   |-- VERSION
+|   |-- agents/openai.yaml
+|   `-- references/*.md
+|-- evals/
+|   |-- routing.json
+|   `-- rubric.md
+|-- tests/
+|   |-- evaluate.sh
+|   `-- install.sh
+|-- scripts/
+|   |-- evaluate.py
+|   |-- install.sh
+|   `-- validate.py
 |-- templates/
 |   |-- cursor/agent-skills-system.mdc
 |   `-- windsurf/agent-skills-system.md
-`-- scripts/install.sh
+`-- .github/workflows/ci.yml
 ```
 
 ## Files
@@ -363,6 +394,12 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 - [`SKILL.md`](SKILL.md): repo-root loader for quick discovery and generic tool compatibility. Do not install the repo root as the Codex skill package.
 - [`CHANGELOG.md`](CHANGELOG.md): conventional record of notable unreleased and released repo changes.
 - [`agent-skills-system/SKILL.md`](agent-skills-system/SKILL.md): canonical source of truth.
+- [`agent-skills-system/references/`](agent-skills-system/references): progressively loaded mode and operational contracts.
+- [`evals/routing.json`](evals/routing.json): routing and trigger regression cases.
+- [`scripts/validate.py`](scripts/validate.py): deterministic repository validator.
+- [`tests/install.sh`](tests/install.sh): installer lifecycle integration test.
+- [`tests/evaluate.sh`](tests/evaluate.sh): success and failure tests for the structured eval grader.
+- [`docs/SOURCES.md`](docs/SOURCES.md): dated primary sources and evidence-type notes behind the harness update.
 - [`AGENTS.md`](AGENTS.md): shared project instructions for Codex, OpenCode, Cursor, and Windsurf.
 - [`CLAUDE.md`](CLAUDE.md): Claude Code project memory.
 - [`GEMINI.md`](GEMINI.md): Gemini CLI project memory adapter.

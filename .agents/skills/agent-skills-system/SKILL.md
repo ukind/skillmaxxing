@@ -1,6 +1,6 @@
 ---
 name: agent-skills-system
-description: Use when designing, routing, or operating a production agent system that must stay coherent while switching between six distinct modes inspired by Karpathy, Rauch, Levels, Swyx, Theo, and Amjad.
+description: Route and operate software, product, research, and agent tasks through one phase-appropriate execution mode. Use when choosing how an agent should approach a task, resolving speed-versus-quality tradeoffs, planning mode transitions, designing agent workflows, or improving an agent harness. Do not use for a routine task whose execution approach is already explicit and unambiguous.
 ---
 
 # Agent Skills System Loader
