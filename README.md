@@ -53,7 +53,7 @@ This repo turns that mess into one coherent operating system:
 | Compact router | Defines the shared hierarchy and chooses one phase owner | Stops contradiction and mode blending |
 | Progressive mode packs | Loads only the selected execution contract | Protects context from irrelevant guidance |
 | Operational references | Adds verification, security, context, tool, and long-horizon contracts when needed | Turns philosophy into execution behavior |
-| Eval suite | Encodes positive, negative, transition, and risk-sensitive routing cases | Makes prompt changes measurable |
+| Eval suite | Encodes positive, negative, transition, and risk-sensitive routing cases | Provides a repeatable framework for measuring prompt changes |
 | Deterministic validation | Checks skill structure, references, metadata, fixtures, and installs | Prevents packaging drift |
 | Install lifecycle | Detects stale installs and performs backup-backed updates | Makes improvements safely distributable |
 
@@ -237,12 +237,13 @@ Use these when you want the harness-native format instead of the shared `all` se
 Native notes:
 
 - `codex-global` installs `agent-skills-system/` into `~/.codex/skills/agent-skills-system` and moves any previous install to `~/.codex/skill-backups/`
+- `claude` writes the native skill to `.claude/skills/agent-skills-system/` without modifying `CLAUDE.md`
 - `cursor` writes `.cursor/rules/agent-skills-system.mdc`
 - `windsurf` writes `.windsurf/rules/agent-skills-system.md`
 - `gemini` writes `GEMINI.md` and `.agents/skills/agent-skills-system/`
 - `continue` writes `.continue/rules/agent-skills-system.md`
 - `aider` writes `.aider.conf.yml` and `CONVENTIONS.md`
-- `codex`, `opencode`, and `claude` write their normal project entrypoints
+- `codex` and `opencode` write their normal project entrypoints
 
 ### Manual Install
 
@@ -267,14 +268,20 @@ Then point your project `AGENTS.md` at the installed skill.
 
 #### Claude Code
 
-Project-level install:
+For native project-level discovery:
 
 ```bash
-cp -R agent-skills-system /path/to/project/agent-skills-system
-printf '# Agent Skills System\n\n@agent-skills-system/SKILL.md\n' > /path/to/project/CLAUDE.md
+mkdir -p /path/to/project/.claude/skills
+cp -R agent-skills-system /path/to/project/.claude/skills/
 ```
 
-Or import it from a global `~/.claude/CLAUDE.md`:
+The installer performs the same setup with lifecycle checks and backup-backed updates:
+
+```bash
+./scripts/install.sh claude /path/to/project
+```
+
+For a shared checkout instead, import the canonical skill from `CLAUDE.md` without replacing existing project instructions:
 
 ```md
 @/absolute/path/to/agent-skills-system/SKILL.md
@@ -336,7 +343,7 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 | --- | --- | --- |
 | Codex | `codex-global`, `all`, or `codex` | `~/.codex/skills/agent-skills-system` or `AGENTS.md` |
 | OpenCode | `all` or `opencode` | `AGENTS.md` plus `.agents/skills/agent-skills-system/` |
-| Claude Code | `all` or `claude` | `CLAUDE.md` |
+| Claude Code | `claude` or `all` | `.claude/skills/agent-skills-system/` or `CLAUDE.md` |
 | Cursor | `all` or `cursor` | `AGENTS.md` or `.cursor/rules/agent-skills-system.mdc` |
 | Windsurf | `all` or `windsurf` | `AGENTS.md` or `.windsurf/rules/agent-skills-system.md` |
 | Gemini CLI | `all` or `gemini` | `GEMINI.md` plus `.agents/skills/agent-skills-system/` |

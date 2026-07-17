@@ -2,9 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-This repo does not require tagged releases to use the changelog. Until versioning is formalized, changes can accumulate under `Unreleased`.
+Changes are collected under `Unreleased` until they are assigned to a versioned release.
 
 ## [Unreleased]
+
+### Changed
+
+- Updated the native Claude Code installer and documentation to use `.claude/skills/agent-skills-system/` without modifying existing `CLAUDE.md` instructions.
+- Clarified that the routing eval suite provides a repeatable measurement framework; model-backed trials are required to produce comparative results.
+
+## [0.2.0] - 2026-07-17
 
 ### Added
 

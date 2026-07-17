@@ -253,6 +253,13 @@ install_generic_skill_dir() {
     "$ABS_TARGET/.skillmaxxing-backups"
 }
 
+install_claude_skill_dir() {
+  manage_dir \
+    "$ROOT_DIR/agent-skills-system" \
+    "$ABS_TARGET/.claude/skills/agent-skills-system" \
+    "$ABS_TARGET/.skillmaxxing-backups"
+}
+
 install_codex_global_skill() {
   codex_home="${CODEX_HOME:-$HOME/.codex}"
   if [ "$ACTION" = "install" ]; then
@@ -389,9 +396,8 @@ case "$TOOL" in
     echo "$RESULT_VERB for OpenCode at $ABS_TARGET"
     ;;
   claude)
-    install_canonical_dir
-    install_claude_adapter
-    echo "$RESULT_VERB for Claude Code at $ABS_TARGET"
+    install_claude_skill_dir
+    echo "$RESULT_VERB native Claude Code skill at $ABS_TARGET"
     ;;
   cursor)
     install_canonical_dir
