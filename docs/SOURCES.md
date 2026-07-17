@@ -1,6 +1,6 @@
 # Primary Sources
 
-The 0.2.0 harness update was researched on 2026-07-17. These sources inform the repository design; they are not loaded by the runtime skill.
+The 0.2.0 harness update and subsequent Lovable compatibility work were researched on 2026-07-17. These sources inform the repository design; they are not loaded by the runtime skill.
 
 ## OpenAI
 
@@ -21,6 +21,10 @@ The 0.2.0 harness update was researched on 2026-07-17. These sources inform the 
 - [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), 2025-09-11: distinct high-impact tools, semantic interfaces, token-efficient responses, and eval-driven tool improvement.
 - [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 2025-06-13: delegation contracts, effort scaling, artifact handoffs, observability, and the cost/coordination limits of multi-agent work.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024-12-19: start simple, match architecture to task predictability, use environmental feedback, and add complexity only when justified.
+
+## Lovable
+
+- [Define reusable instructions with skills](https://docs.lovable.dev/features/skills): workspace skill imports, the Agent Skills `SKILL.md` convention, ZIP structure, bundled-file limits, automatic activation, and slash-command invocation.
 
 ## Practitioner And Reference Implementations
 

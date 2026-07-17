@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 
@@ -28,6 +29,7 @@ GUIDANCE = {
     "tool-design",
     "long-horizon",
 }
+LOVABLE_ARCHIVE = ROOT / "dist/skillmaxxing-lovable.zip"
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -123,6 +125,31 @@ def validate() -> list[str]:
     version = (SKILL_DIR / "VERSION").read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         fail(errors, "VERSION must use semantic version syntax")
+
+    expected_archive = {
+        path.relative_to(ROOT).as_posix(): path
+        for path in SKILL_DIR.rglob("*")
+        if path.is_file()
+    }
+    try:
+        with zipfile.ZipFile(LOVABLE_ARCHIVE) as archive:
+            members = {member.filename: member for member in archive.infolist() if not member.is_dir()}
+            if set(members) != set(expected_archive):
+                fail(errors, "Lovable archive contents do not match the canonical skill")
+            for name, path in expected_archive.items():
+                member = members.get(name)
+                if member is None:
+                    continue
+                if member.file_size > 1_000_000:
+                    fail(errors, f"Lovable archive file exceeds 1 MB: {name}")
+                if archive.read(name) != path.read_bytes():
+                    fail(errors, f"Lovable archive file is stale: {name}")
+            if sum(member.file_size for member in members.values()) > 10_000_000:
+                fail(errors, "Lovable archive expands beyond 10 MB")
+        if LOVABLE_ARCHIVE.stat().st_size > 50_000_000:
+            fail(errors, "Lovable archive exceeds 50 MB")
+    except (OSError, zipfile.BadZipFile) as exc:
+        fail(errors, f"invalid Lovable archive: {exc}")
 
     adapters = {
         "AGENTS.md": "agent-skills-system/SKILL.md",

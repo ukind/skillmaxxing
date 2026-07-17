@@ -3,14 +3,14 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f172a.svg?style=for-the-badge)](LICENSE)
 ![Modes](https://img.shields.io/badge/modes-6-111827.svg?style=for-the-badge)
 ![Eval Cases](https://img.shields.io/badge/eval_cases-20-1f2937.svg?style=for-the-badge)
-![Harnesses](https://img.shields.io/badge/harnesses-8-334155.svg?style=for-the-badge)
+![Harnesses](https://img.shields.io/badge/harnesses-9-334155.svg?style=for-the-badge)
 ![Install](https://img.shields.io/badge/install-one_command-475569.svg?style=for-the-badge)
 
 <img align="right" width="420" src="assets/hero.svg" alt="skillmaxxing graphic">
 
 Inspired by [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), with practical engineering-loop ideas adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
 
-Portable, production-oriented agent operating system for **Codex**, **OpenCode**, **Claude Code**, **Cursor**, **Windsurf**, **Gemini CLI**, **Continue**, and **Aider**.
+Portable, production-oriented agent operating system for **Codex**, **OpenCode**, **Claude Code**, **Cursor**, **Windsurf**, **Gemini CLI**, **Continue**, **Aider**, and **Lovable**.
 
 If you have ever watched an agent:
 
@@ -24,7 +24,7 @@ this repo is for that.
 
 <br clear="right">
 
-**Works with:** ![Codex](https://img.shields.io/badge/Codex-111827?style=flat-square&logo=openai&logoColor=white) ![OpenCode](https://img.shields.io/badge/OpenCode-1f2937?style=flat-square&logoColor=white) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![Windsurf](https://img.shields.io/badge/Windsurf-0EA5E9?style=flat-square&logo=windsurf&logoColor=white) ![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-4285F4?style=flat-square&logo=googlegemini&logoColor=white) ![Continue](https://img.shields.io/badge/Continue-374151?style=flat-square&logoColor=white) ![Aider](https://img.shields.io/badge/Aider-4b5563?style=flat-square&logoColor=white)
+**Works with:** ![Codex](https://img.shields.io/badge/Codex-111827?style=flat-square&logo=openai&logoColor=white) ![OpenCode](https://img.shields.io/badge/OpenCode-1f2937?style=flat-square&logoColor=white) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![Windsurf](https://img.shields.io/badge/Windsurf-0EA5E9?style=flat-square&logo=windsurf&logoColor=white) ![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-4285F4?style=flat-square&logo=googlegemini&logoColor=white) ![Continue](https://img.shields.io/badge/Continue-374151?style=flat-square&logoColor=white) ![Aider](https://img.shields.io/badge/Aider-4b5563?style=flat-square&logoColor=white) ![Lovable](https://img.shields.io/badge/Lovable-FF4F7B?style=flat-square&logoColor=white)
 
 ## The Problem
 
@@ -218,6 +218,20 @@ Check or update an existing managed install without overwriting unrelated projec
 
 `--check` exits non-zero when a managed directory or template is missing or stale. `--update` moves replaced managed content into `.skillmaxxing-backups/`; global Codex backups remain under `~/.codex/skill-backups/`.
 
+### Lovable
+
+Lovable supports the same `SKILL.md` convention, but its GitHub importer may reject this repository because the repo contains non-skill assets above Lovable's per-file upload limit. Use the minimal packaged skill instead:
+
+1. Download [`dist/skillmaxxing-lovable.zip`](https://github.com/johnvouros/skillmaxxing/raw/main/dist/skillmaxxing-lovable.zip).
+2. In Lovable, open **Settings → Skills → Add → Upload ZIP**.
+3. Upload the ZIP, then invoke `/agent-skills-system` or leave automatic use enabled.
+
+Only workspace owners and admins can import workspace skills. To rebuild the archive after changing the canonical skill, run:
+
+```bash
+python3 scripts/package_lovable.py
+```
+
 ### Native Per-Tool Install
 
 Use these when you want the harness-native format instead of the shared `all` setup:
@@ -349,6 +363,7 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 | Gemini CLI | `all` or `gemini` | `GEMINI.md` plus `.agents/skills/agent-skills-system/` |
 | Continue | `all` or `continue` | `.continue/rules/agent-skills-system.md` |
 | Aider | `all` or `aider` | `.aider.conf.yml` plus `CONVENTIONS.md` |
+| Lovable | Upload packaged skill | `dist/skillmaxxing-lovable.zip` |
 
 ## Suggested Prompts
 
@@ -383,12 +398,14 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 |-- evals/
 |   |-- routing.json
 |   `-- rubric.md
+|-- dist/skillmaxxing-lovable.zip
 |-- tests/
 |   |-- evaluate.sh
 |   `-- install.sh
 |-- scripts/
 |   |-- evaluate.py
 |   |-- install.sh
+|   |-- package_lovable.py
 |   `-- validate.py
 |-- templates/
 |   |-- cursor/agent-skills-system.mdc
@@ -402,8 +419,10 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 - [`CHANGELOG.md`](CHANGELOG.md): conventional record of notable unreleased and released repo changes.
 - [`agent-skills-system/SKILL.md`](agent-skills-system/SKILL.md): canonical source of truth.
 - [`agent-skills-system/references/`](agent-skills-system/references): progressively loaded mode and operational contracts.
+- [`dist/skillmaxxing-lovable.zip`](dist/skillmaxxing-lovable.zip): minimal Lovable-compatible workspace skill package.
 - [`evals/routing.json`](evals/routing.json): routing and trigger regression cases.
 - [`scripts/validate.py`](scripts/validate.py): deterministic repository validator.
+- [`scripts/package_lovable.py`](scripts/package_lovable.py): deterministic builder for the Lovable skill package.
 - [`tests/install.sh`](tests/install.sh): installer lifecycle integration test.
 - [`tests/evaluate.sh`](tests/evaluate.sh): success and failure tests for the structured eval grader.
 - [`docs/SOURCES.md`](docs/SOURCES.md): dated primary sources and evidence-type notes behind the harness update.

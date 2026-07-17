@@ -10,6 +10,7 @@ Changes are collected under `Unreleased` until they are assigned to a versioned 
 
 - Updated the native Claude Code installer and documentation to use `.claude/skills/agent-skills-system/` without modifying existing `CLAUDE.md` instructions.
 - Clarified that the routing eval suite provides a repeatable measurement framework; model-backed trials are required to produce comparative results.
+- Added Lovable as a supported harness with a minimal upload-ready skill archive and deterministic archive validation.
 
 ## [0.2.0] - 2026-07-17
 
