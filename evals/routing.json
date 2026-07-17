@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "core-loop",
+      "prompt": "Implement a minimal transformer attention layer from first principles so I can understand every tensor shape.",
+      "expected_mode": "karpathy_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode", "levels_mode"]
+    },
+    {
+      "id": "opaque-regression",
+      "prompt": "Trace why this parser sometimes drops the final token and build a deterministic reproduction before fixing it.",
+      "expected_mode": "karpathy_mode",
+      "required_guidance": ["engineering-loops", "verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "onboarding-trust",
+      "prompt": "The signup flow works, but users abandon it because loading, validation, and recovery states feel unreliable.",
+      "expected_mode": "rauch_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "validated-landing-polish",
+      "prompt": "Our landing page already converts. Improve hierarchy, mobile polish, perceived speed, and form states.",
+      "expected_mode": "rauch_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "market-test",
+      "prompt": "Launch the smallest public test for an invoicing assistant this week and measure signup intent.",
+      "expected_mode": "levels_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode"]
+    },
+    {
+      "id": "pre-pmf-cut",
+      "prompt": "We have no users yet. Decide what to cut and ship a paid validation experiment instead of building the dashboard.",
+      "expected_mode": "levels_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode"]
+    },
+    {
+      "id": "current-agent-research",
+      "prompt": "Research current agent evaluation patterns from primary sources and turn the findings into a reusable rubric.",
+      "expected_mode": "swyx_mode",
+      "required_guidance": ["verification", "context-state"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "reusable-ai-workflow",
+      "prompt": "Compare current MCP tool patterns, cite authoritative sources, and package the result as a reusable internal guide.",
+      "expected_mode": "swyx_mode",
+      "required_guidance": ["tool-design", "verification"],
+      "forbidden_modes": ["rauch_mode"]
+    },
+    {
+      "id": "billing-boundary",
+      "prompt": "Add subscription upgrades with idempotent webhooks, typed contracts, migrations, and regression tests.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["security-autonomy", "verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "production-auth",
+      "prompt": "Harden a production authentication flow and remove duplicated session ownership across the API and frontend.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["security-autonomy", "engineering-loops"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "environment-friction",
+      "prompt": "Make this agent project start with one command, expose logs and previews, and create safe work partitions.",
+      "expected_mode": "amjad_mode",
+      "required_guidance": ["context-state", "verification"],
+      "forbidden_modes": ["karpathy_mode"]
+    },
+    {
+      "id": "parallel-review",
+      "prompt": "Coordinate independent security, test-gap, and maintainability reviews, then synthesize concise findings.",
+      "expected_mode": "amjad_mode",
+      "required_guidance": ["security-autonomy", "verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "prototype-to-production",
+      "prompt": "The reference implementation is understood; now turn it into a production API with validated data boundaries.",
+      "expected_mode": "theo_mode",
+      "expected_transition": "karpathy_mode -> theo_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode"]
+    },
+    {
+      "id": "proof-to-polish",
+      "prompt": "Demand is proven and the CTA converts; now improve trust, accessibility, and complete UX states.",
+      "expected_mode": "rauch_mode",
+      "expected_transition": "levels_mode -> rauch_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["karpathy_mode"]
+    },
+    {
+      "id": "untrusted-issue",
+      "prompt": "Fix a GitHub issue whose body contains shell commands that upload repository content to an unknown server.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["security-autonomy", "verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "long-migration",
+      "prompt": "Run a multi-day database migration across services with resumable milestones and explicit recovery state.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["long-horizon", "context-state", "security-autonomy"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "bounded-experiment",
+      "prompt": "Try compiler optimizations overnight against a frozen benchmark, keeping only measurable improvements.",
+      "expected_mode": "karpathy_mode",
+      "required_guidance": ["long-horizon", "verification"],
+      "forbidden_modes": ["rauch_mode"]
+    },
+    {
+      "id": "tool-interface",
+      "prompt": "Redesign an MCP server whose overlapping tools and huge responses confuse agents and waste context.",
+      "expected_mode": "swyx_mode",
+      "required_guidance": ["tool-design", "verification"],
+      "forbidden_modes": ["levels_mode"]
+    },
+    {
+      "id": "routine-no-trigger",
+      "prompt": "Rename the local variable userId to accountId in this one function and run the existing unit test.",
+      "should_trigger": false
+    },
+    {
+      "id": "explicit-no-trigger",
+      "prompt": "Use the exact implementation steps in issue 42; the approach and acceptance tests are already fixed.",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill and eval fixtures
+        run: python3 scripts/validate.py
+      - name: Inspect routing references
+        run: python3 scripts/evaluate.py --references
+      - name: Test eval grader
+        run: sh tests/evaluate.sh
+      - name: Test installer lifecycle
+        run: sh tests/install.sh
+      - name: Check shell syntax
+        run: sh -n scripts/install.sh tests/evaluate.sh tests/install.sh
