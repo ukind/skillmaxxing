@@ -95,6 +95,8 @@ def validate() -> list[str]:
         ids.add(case_id)
         if not case.get("prompt"):
             fail(errors, f"eval case lacks prompt: {case_id}")
+        if "failure_mode" in case and not isinstance(case["failure_mode"], bool):
+            fail(errors, f"failure_mode must be boolean in {case_id}")
         if case.get("should_trigger", True):
             if case.get("expected_mode") not in MODES:
                 fail(errors, f"invalid expected mode in {case_id}")
@@ -105,8 +107,32 @@ def validate() -> list[str]:
     missing_modes = set(MODES) - represented
     if missing_modes:
         fail(errors, f"eval suite does not cover modes: {sorted(missing_modes)}")
-    if not any(case.get("should_trigger") is False for case in cases):
-        fail(errors, "eval suite needs negative trigger cases")
+
+    negative_cases = [case for case in cases if case.get("should_trigger") is False]
+    negative_ratio = len(negative_cases) / len(cases) if cases else 0
+    if negative_ratio < 0.20:
+        fail(errors, f"eval suite needs more negative trigger cases: {len(negative_cases)}/{len(cases)} ({negative_ratio:.0%}, target 20-30%)")
+
+    failure_cases = [case for case in cases if case.get("failure_mode") is True]
+    if len(failure_cases) < 3:
+        fail(errors, f"eval suite needs failure mode cases: {len(failure_cases)} found, target 3+")
+
+    try:
+        output_schema = json.loads((ROOT / "evals/structured-output-schema.json").read_text(encoding="utf-8"))
+        properties = output_schema["properties"]
+        required = set(output_schema["required"])
+        schema_modes = set(properties["selected_mode"].get("enum", []))
+        schema_guidance = set(properties["loaded_guidance"]["items"].get("enum", []))
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        fail(errors, f"invalid structured output schema: {exc}")
+    else:
+        expected_required = {"triggered", "bottleneck", "selected_mode", "first_move", "acceptance_criteria"}
+        if required != expected_required:
+            fail(errors, "structured output schema required fields do not match the routing contract")
+        if schema_modes != set(MODES) | {"none"}:
+            fail(errors, "structured output schema modes do not match the routing contract")
+        if schema_guidance != GUIDANCE:
+            fail(errors, "structured output schema guidance does not match the routing contract")
 
     loader = (ROOT / ".agents/skills/agent-skills-system/SKILL.md").read_text(encoding="utf-8")
     if "../../../agent-skills-system/SKILL.md" not in loader:
@@ -125,6 +151,8 @@ def validate() -> list[str]:
     version = (SKILL_DIR / "VERSION").read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         fail(errors, "VERSION must use semantic version syntax")
+    elif f"## [{version}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
+        fail(errors, "VERSION must have a matching changelog release")
 
     expected_archive = {
         path.relative_to(ROOT).as_posix(): path

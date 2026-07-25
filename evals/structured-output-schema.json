@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Skills System Routing Decision",
+  "description": "Structured output format for agent routing decisions, enabling automated evaluation and observability",
+  "type": "object",
+  "required": ["triggered", "bottleneck", "selected_mode", "first_move", "acceptance_criteria"],
+  "properties": {
+    "triggered": {
+      "type": "boolean",
+      "description": "Whether the agent-skills-system skill was triggered for this task"
+    },
+    "id": {
+      "type": "string",
+      "description": "Optional eval case identifier when grading a fixture",
+      "minLength": 1
+    },
+    "bottleneck": {
+      "type": "string",
+      "description": "The current bottleneck limiting progress (e.g., 'understanding mechanism', 'demand validation', 'production correctness')",
+      "minLength": 5
+    },
+    "selected_mode": {
+      "type": "string",
+      "enum": ["karpathy_mode", "rauch_mode", "levels_mode", "swyx_mode", "theo_mode", "amjad_mode", "none"],
+      "description": "The primary mode selected to address the bottleneck"
+    },
+    "first_move": {
+      "type": "string",
+      "description": "The concrete first action this mode will take",
+      "minLength": 10
+    },
+    "acceptance_criteria": {
+      "type": "string",
+      "description": "Observable completion criteria and required artifact before switching modes",
+      "minLength": 10
+    },
+    "switch_signal": {
+      "type": "string",
+      "description": "When a mode switch would be appropriate (optional, include when relevant)",
+      "minLength": 10
+    },
+    "loaded_guidance": {
+      "type": "array",
+      "description": "Operational guidance loaded for this task",
+      "items": {
+        "type": "string",
+        "enum": ["engineering-loops", "verification", "context-state", "security-autonomy", "tool-design", "long-horizon"]
+      },
+      "uniqueItems": true
+    },
+    "expected_transition": {
+      "type": "string",
+      "description": "Expected mode transition if the task describes a phase change (e.g., 'levels_mode -> rauch_mode')",
+      "pattern": "^[a-z_]+ -> [a-z_]+$"
+    },
+    "active_modes": {
+      "type": "array",
+      "description": "All modes influencing the current execution (should typically contain only selected_mode)",
+      "items": {
+        "type": "string",
+        "enum": ["karpathy_mode", "rauch_mode", "levels_mode", "swyx_mode", "theo_mode", "amjad_mode"]
+      },
+      "uniqueItems": true
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Brief explanation of why this mode was selected (optional, for debugging)",
+      "maxLength": 500
+    }
+  }
+}

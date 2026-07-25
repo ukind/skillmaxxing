@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f172a.svg?style=for-the-badge)](LICENSE)
 ![Modes](https://img.shields.io/badge/modes-6-111827.svg?style=for-the-badge)
-![Eval Cases](https://img.shields.io/badge/eval_cases-20-1f2937.svg?style=for-the-badge)
+![Eval Cases](https://img.shields.io/badge/eval_cases-32-1f2937.svg?style=for-the-badge)
 ![Harnesses](https://img.shields.io/badge/harnesses-9-334155.svg?style=for-the-badge)
 ![Install](https://img.shields.io/badge/install-one_command-475569.svg?style=for-the-badge)
 
@@ -156,13 +156,16 @@ Across every harness, the working signal is the same:
 The repository also ships a machine-readable routing suite with positive, negative, transition, security, and long-horizon cases:
 
 ```bash
-python3 scripts/validate.py
-python3 scripts/evaluate.py --references
-sh tests/evaluate.sh
-sh tests/install.sh
+python3 scripts/validate.py                    # Validate skill structure and coverage
+python3 scripts/evaluate.py --stats            # Show eval coverage statistics
+python3 scripts/evaluate.py --references       # List all eval cases
+sh tests/evaluate.sh                           # Run eval grader tests
+sh tests/install.sh                            # Test installer lifecycle
 ```
 
-Model-backed runs should use [`evals/routing.json`](evals/routing.json) and the grading contract in [`evals/rubric.md`](evals/rubric.md). Run each trial from a fresh session, keep transcripts, and compare pass rate, consistency, time, and token use before accepting a skill change.
+**Current eval coverage:** 32 cases total — 25 positive (78%), 7 negative (21%), 4 failure modes (12%), 2 transitions, 7 security-sensitive.
+
+Model-backed runs should use [`evals/routing.json`](evals/routing.json) and the grading contract in [`evals/rubric.md`](evals/rubric.md). For harnesses with structured output support, use the schema in [`evals/structured-output-schema.json`](evals/structured-output-schema.json) to enable automated evaluation. Run each trial from a fresh session, keep transcripts, and compare pass rate, consistency, time, and token use before accepting a skill change.
 
 ## Quick Start
 
@@ -421,11 +424,15 @@ If you already have `.aider.conf.yml`, merge the printed `read:` entries instead
 - [`agent-skills-system/references/`](agent-skills-system/references): progressively loaded mode and operational contracts.
 - [`dist/skillmaxxing-lovable.zip`](dist/skillmaxxing-lovable.zip): minimal Lovable-compatible workspace skill package.
 - [`evals/routing.json`](evals/routing.json): routing and trigger regression cases.
+- [`evals/structured-output-schema.json`](evals/structured-output-schema.json): JSON schema for automated routing evaluation.
 - [`scripts/validate.py`](scripts/validate.py): deterministic repository validator.
+- [`scripts/evaluate.py`](scripts/evaluate.py): eval grader with coverage statistics and structured output support.
 - [`scripts/package_lovable.py`](scripts/package_lovable.py): deterministic builder for the Lovable skill package.
 - [`tests/install.sh`](tests/install.sh): installer lifecycle integration test.
 - [`tests/evaluate.sh`](tests/evaluate.sh): success and failure tests for the structured eval grader.
 - [`docs/SOURCES.md`](docs/SOURCES.md): dated primary sources and evidence-type notes behind the harness update.
+- [`docs/STRUCTURED_OUTPUT.md`](docs/STRUCTURED_OUTPUT.md): documentation for structured routing decision format.
+- [`docs/EXAMPLES.md`](docs/EXAMPLES.md): concrete implementation examples for MCP servers, verification scripts, and diagnostic tools.
 - [`AGENTS.md`](AGENTS.md): shared project instructions for Codex, OpenCode, Cursor, and Windsurf.
 - [`CLAUDE.md`](CLAUDE.md): Claude Code project memory.
 - [`GEMINI.md`](GEMINI.md): Gemini CLI project memory adapter.

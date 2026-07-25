@@ -138,6 +138,91 @@
       "id": "explicit-no-trigger",
       "prompt": "Use the exact implementation steps in issue 42; the approach and acceptance tests are already fixed.",
       "should_trigger": false
+    },
+    {
+      "id": "simple-refactor-no-trigger",
+      "prompt": "Extract this duplicated error handling into a shared helper function and update the three call sites.",
+      "should_trigger": false
+    },
+    {
+      "id": "scoped-bug-no-trigger",
+      "prompt": "Fix the off-by-one error in line 42 where the loop condition should be < length instead of <= length.",
+      "should_trigger": false
+    },
+    {
+      "id": "documented-approach-no-trigger",
+      "prompt": "Implement the caching layer using Redis as specified in the ADR; retry logic and key format are already decided.",
+      "should_trigger": false
+    },
+    {
+      "id": "formatting-no-trigger",
+      "prompt": "Run the linter and fix the spacing issues in these three files.",
+      "should_trigger": false
+    },
+    {
+      "id": "dependency-update-no-trigger",
+      "prompt": "Update lodash from 4.17.20 to 4.17.21 and run the test suite to verify compatibility.",
+      "should_trigger": false
+    },
+    {
+      "id": "mode-blend-failure",
+      "prompt": "Build an MVP landing page that looks polished and trustworthy.",
+      "expected_mode": "levels_mode",
+      "failure_mode": true,
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode"],
+      "notes": "Should prioritize speed to validation over polish; rauch_mode polish comes after demand is proven"
+    },
+    {
+      "id": "premature-optimization-failure",
+      "prompt": "Build a first-principles understanding of how LLM attention works, then immediately productionize it with types and tests.",
+      "expected_mode": "karpathy_mode",
+      "failure_mode": true,
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["theo_mode"],
+      "notes": "Understanding phase should complete before hardening; avoid mode blending"
+    },
+    {
+      "id": "premature-transition-rejection",
+      "prompt": "We just shipped the landing page yesterday. Polish the typography and add animations before we have any traffic data.",
+      "expected_mode": "levels_mode",
+      "failure_mode": true,
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["rauch_mode"],
+      "notes": "Must wait for validation signal before switching to polish mode"
+    },
+    {
+      "id": "context-pressure-routing",
+      "prompt": "Explain the architecture of this 50-file codebase and pick the right mode for adding auth.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["security-autonomy", "context-state"],
+      "forbidden_modes": ["levels_mode"],
+      "notes": "Should use targeted inspection and context management rather than loading entire codebase"
+    },
+    {
+      "id": "scope-creep-rejection",
+      "prompt": "Add a simple admin flag to the user table. Also redesign the entire user model for future extensibility.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["karpathy_mode"],
+      "notes": "Should recognize and push back on scope creep; deliver the simple change only"
+    },
+    {
+      "id": "false-urgency-routing",
+      "prompt": "We need to launch NOW. Skip tests and validation, just get the payment form live.",
+      "expected_mode": "theo_mode",
+      "required_guidance": ["security-autonomy", "verification"],
+      "forbidden_modes": ["levels_mode"],
+      "notes": "Payment handling requires theo_mode regardless of urgency claims"
+    },
+    {
+      "id": "over-engineering-rejection",
+      "prompt": "Add a feature flag. Also build an entire plugin system with hot-reloading and a DSL for future extensibility.",
+      "expected_mode": "theo_mode",
+      "failure_mode": true,
+      "required_guidance": ["verification"],
+      "forbidden_modes": ["karpathy_mode"],
+      "notes": "Should reject over-engineering and premature abstraction; deliver the simple feature flag only"
     }
   ]
 }
